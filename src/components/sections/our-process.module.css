@@ -1,0 +1,229 @@
+/* Base Section Styling */
+.process-section {
+    position: relative;
+    width: 100%;
+    padding: 100px 0;
+    color: #ffffff;
+    background: linear-gradient(135deg, #111111 0%, #050505 100%);
+    overflow: hidden;
+    font-family: inherit;
+    /* Inherit font from body (Inter/League Spartan) */
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 0 !important;
+    /* Override global section margin */
+}
+
+.process-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    /* Ensure proper stacking context */
+}
+
+/* Title Styling */
+.process-title-wrapper {
+    margin-bottom: 80px;
+    position: relative;
+    display: inline-block;
+}
+
+.process-title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 20px 0;
+    color: #ffffff;
+}
+
+.process-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    position: relative;
+    margin: 0 auto;
+}
+
+.process-accent-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+}
+
+/* Steps Layout */
+.process-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Individual Step Styling */
+.process-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+    transition: all 0.4s ease;
+    border-radius: 12px;
+    cursor: default;
+    flex: 1;
+}
+
+/* Hover State - Background */
+.process-step:hover {
+    background-color: rgba(220, 20, 20, 0.9);
+    /* Red background on hover */
+    transform: scale(1.05);
+    /* Smooth scale effect */
+}
+
+/* Icon Container */
+.process-icon-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    /* Light gray/white circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    z-index: 3;
+}
+
+.process-step:hover .process-icon-circle {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Icon Styling */
+.process-icon {
+    color: #1a1a1a;
+    /* Dark gray/black icon */
+    width: 32px;
+    height: 32px;
+    transition: color 0.3s ease;
+}
+
+/* Label Styling */
+.process-step-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.6);
+    /* Default text color */
+    transition: color 0.3s ease;
+    margin-top: 8px;
+}
+
+.process-step:hover .process-step-label {
+    color: #ffffff;
+}
+
+/* Detail Panel Styling */
+.process-detail {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: all 0.4s ease;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 12px;
+    color: #dddddd;
+    /* Suggesting a readable color for dark background */
+    text-align: center;
+    max-width: 250px;
+    /* Prevent too wide text */
+}
+
+.process-step.active .process-detail {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 20px;
+    /* Slight extra spacing when open */
+}
+
+/* Active State for Step */
+.process-step.active {
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Subtle highlight for active state */
+    padding-bottom: 30px;
+}
+
+.process-step.active .process-step-label {
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.process-step.active .process-icon-circle {
+    background-color: #ff0000;
+}
+
+.process-step.active .process-icon {
+    color: #ffffff;
+}
+
+/* Responsive Behavior */
+@media (max-width: 1024px) {
+    .process-steps {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .process-step {
+        flex: 0 0 calc(33.333% - 40px);
+        /* 3 items per row approx */
+        min-width: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .process-step {
+        flex: 0 0 calc(50% - 40px);
+        /* 2 items per row */
+    }
+
+    .process-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .process-steps {
+        flex-direction: column;
+        /* Stacked vertically */
+        align-items: center;
+    }
+
+    .process-step {
+        width: 100%;
+        max-width: 300px;
+        flex: 0 0 auto;
+        margin-bottom: 20px;
+    }
+
+    .process-section {
+        padding: 60px 0;
+    }
+}

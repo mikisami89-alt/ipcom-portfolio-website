@@ -1,0 +1,53 @@
+/* Navigation Link Hover Animation */
+.nav-link {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: currentColor;
+    transition: width 0.25s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Page Transitions */
+.page-transition-enter {
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+.page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+
+.page-transition-exit {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-transition-exit-active {
+    opacity: 0;
+    transform: translateY(-15px);
+    transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+
+/* Language change subtle fade */
+.language-fade {
+    animation: langFade 0.2s ease-in-out;
+}
+@keyframes langFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
